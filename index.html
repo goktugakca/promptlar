@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gok.dev promptlar</title>
+<meta name="description" content="@gok.dev videolarındaki işlerin Claude promptları.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --zemin: #0A0B18; --kart: rgba(255,255,255,.045); --cizgi: rgba(255,255,255,.12); --yazi: #fff; --soluk: rgba(255,255,255,.62); --tur: #F07A2E; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; color: var(--yazi); font-family: Inter, system-ui, sans-serif;
+    background: radial-gradient(ellipse 90% 50% at 50% 0%, #1B1F3A 0%, var(--zemin) 70%) var(--zemin); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+  header small { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--tur); font-weight: 700; }
+  h1 { font-weight: 800; font-size: clamp(32px, 8vw, 48px); line-height: 1.05; margin: 10px 0 12px; }
+  h1 i { font-family: "Instrument Serif", serif; font-weight: 400; color: var(--tur); }
+  .giris { color: var(--soluk); font-size: 15px; line-height: 1.6; margin: 0 0 36px; }
+  section { border-top: 1px solid var(--cizgi); padding-top: 28px; margin-top: 8px; }
+  .tarih { font-size: 12px; color: var(--soluk); letter-spacing: .08em; }
+  h2 { font-size: 26px; font-weight: 800; margin: 6px 0 6px; }
+  h2 i { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 30px; color: var(--tur); }
+  .not { color: var(--soluk); font-size: 14px; line-height: 1.6; margin: 0 0 20px; }
+  h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--soluk); margin: 28px 0 10px; font-weight: 700; }
+  .prompt { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 14px 14px 12px; margin: 0 0 12px; }
+  .ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .ust b { font-size: 16px; }
+  .ust b span { color: var(--tur); margin-right: 8px; font-weight: 800; }
+  button { font: 600 13px Inter, sans-serif; color: var(--yazi); background: rgba(255,255,255,.08); border: 1px solid var(--cizgi);
+    border-radius: 999px; padding: 7px 14px; cursor: pointer; flex: none; }
+  button.tamam { background: var(--tur); border-color: var(--tur); }
+  pre { margin: 0; white-space: pre-wrap; word-wrap: break-word; font: 13.5px/1.6 "JetBrains Mono", ui-monospace, monospace; color: rgba(255,255,255,.88); }
+  .ipucu { font-size: 14px; line-height: 1.6; color: var(--soluk); background: rgba(240,122,46,.08); border-left: 3px solid var(--tur); padding: 12px 14px; border-radius: 0 10px 10px 0; margin: 20px 0 0; }
+  footer { margin-top: 48px; font-size: 13px; color: var(--soluk); }
+  footer a { color: var(--yazi); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <small>@gok.dev</small>
+    <h1>Videolardaki <i>promptlar</i></h1>
+    <p class="giris">Videolarda gösterdiğim işleri Claude'a nasıl yaptırdığımı buraya koyuyorum. Kopyala, kendi sahnene göre değiştir.</p>
+  </header>
+
+  <section id="marti">
+    <div class="tarih">26 Kasım 2026 · Reels</div>
+    <h2>10 <i>Claude</i> animasyon tarzı</h2>
+    <p class="not">Martı ve simit. Hepsi aynı 3D sahne; hazır görsel, model ya da video yok. Claude Code'da Remotion ve Three.js ile yapıldı. Önce sahneyi kur, sonra her tarz için ayrı prompt ver.</p>
+
+    <h3>1. Sahne</h3>
+    <div class="prompt">
+      <div class="ust"><b>Temel sahne</b><button>Kopyala</button></div>
+<pre>Remotion ve @remotion/three (Three.js) ile 1080×1920, 30 fps, 1,4 saniyelik dikey bir 3D sahne kur.
+
+Sahne: İstanbul'da bir vapurun korkuluğu. Bir el, burgulu ve susamlı bir simidi havada tutuyor. Arkada deniz, ufukta Kız Kulesi ve sisli cami siluetleri var.
+
+Hareket: Bir martı sağ üstten dalıp simidi gagasıyla kapıyor ve simitle sola doğru uzaklaşıyor. El açılıyor, birkaç susam düşüyor.
+
+Kurallar:
+- Hazır model, görsel ya da video kullanma; her şeyi kodla üret (martı gövdesi LatheGeometry, kanatlar extrude edilmiş şekiller, simit burgulu bir torus, susamlar instanced mesh).
+- Kamera sabit, hafif yandan baksın; martı kadrajı doldurmasın.
+- Martının yolu bezier eğrisi olsun. Kapma anında gaganın ucu simidin üst hamuruna tam değsin, sonra simit gagada kalsın.
+- Sahneyi "tarz" parametresi alan tek bir bileşen yap: sonra yalnız ışığı, malzemeyi ve son işlemi değiştireceğim.</pre>
+    </div>
+
+    <h3>2. Tarzlar</h3>
+    <p class="not">Her birini ayrı ver. Başına şunu ekle: "Sahneyi ve hareketi değiştirmeden yalnız ışık, malzeme ve son işlemle şu tarza çevir:"</p>
+
+    <div class="prompt"><div class="ust"><b><span>1</span>Belgesel 3D</b><button>Kopyala</button></div>
+<pre>Gün batımına yakın gerçekçi ışık. drei Sky ile gökyüzü, aynı gökyüzünü yansıtan bir Environment. Deniz fiziksel malzemeyle gökyüzünü yansıtsın. Hafif alan derinliği, yumuşak bloom ve vinyet ekle.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>2</span>Kil</b><button>Kopyala</button></div>
+<pre>Her şey hamurdan yapılmış gibi dursun: mat, doygun pastel renkler, yüzeyde parmak izi hissi veren bir bump dokusu. Gökyüzü yumuşak pastel bir geçiş olsun. Stop-motion gibi saniyede 12 kare oynat.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>3</span>Röntgen</b><button>Kopyala</button></div>
+<pre>Kenarları parlayan (fresnel), camgöbeği renkli, yarı saydam bir malzeme yaz. Martının ve kolun iskeleti içeride görünsün. Deniz tel kafes olsun. Köşelere tarama ekranı yazıları koy: "RÖNTGEN · TARAMA 07".</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>4</span>Anime</b><button>Kopyala</button></div>
+<pre>Toon (cel) gölgeleme ve siyah dış çizgi. Çizgiyi derinlik ve parlaklık farkından kenar algılayan bir son işlem efektiyle çiz. Gökyüzü pembe-turuncu gün batımı, güneş diski görünsün. Kapma anında ekrana hız çizgileri gelsin.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>5</span>Neon</b><button>Kopyala</button></div>
+<pre>Karanlık zemin. Nesneler dolu değil, kendi renginde parlayan çizgilerle görünsün. Arkada çizgili synthwave güneşi, deniz ızgara olsun. Güçlü bloom.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>6</span>Eski film</b><button>Kopyala</button></div>
+<pre>Belgesel ışığını koru, üstüne sepya, film kumlanması ve koyu vinyet ekle. Ekranda dikey çizikler ve hafif parlaklık titremesi olsun. Saniyede 16 kare oynat.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>7</span>Piksel</b><button>Kopyala</button></div>
+<pre>Görüntüyü pikselleştirme son işlemiyle iri piksellere böl. Saniyede 12 kare oynat ki eski oyun gibi dursun.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>8</span>Teknik çizim</b><button>Kopyala</button></div>
+<pre>Mavi pafta zemini. Nesneler yalnız beyaz çizgiyle çizilsin, arkada ince bir ızgara olsun. Martının dalış yolunu kesik çizgiyle göster, yanına "dalış yolu →" yaz. Simidin yanına "Ø 22 cm" ölçüsü, köşeye bir antet kutusu koy. Yazıları 3D noktaların ekrandaki izdüşümüne yerleştir ki nesnelerle birlikte dursun.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>9</span>Gece</b><button>Kopyala</button></div>
+<pre>Yıldızlı gece göğü ve ay. Vapurdan gelen sıcak, kısa menzilli bir nokta ışığı simidi aydınlatsın. Ay ışığı denizde yumuşak yansısın, beyaz parlama lekeleri olmasın. Kıyıda şehir ışıkları, Kız Kulesi'nin pencereleri yansın.</pre></div>
+
+    <div class="prompt"><div class="ust"><b><span>10</span>Çizgi roman</b><button>Kopyala</button></div>
+<pre>Toon gölgeleme, kalın siyah dış çizgi ve noktalı (halftone) baskı dokusu. Kenarlara siyah çerçeve. Üstte "O SIRADA, VAPURDA…" yazan bir anlatım kutusu, kapma anında "HAP!" balonu.</pre></div>
+
+    <h3>3. Birleştirme</h3>
+    <div class="prompt"><div class="ust"><b>Reels düzeni</b><button>Kopyala</button></div>
+<pre>10 tarzın her birini ayrı klip olarak render et. Sonra tek bir 1080×1920 Reels'te birleştir: üstte başlık, solda numaralı tarz listesi (sıradaki tarz parlasın), sağda klibin oynadığı kart. Sonda 10 klip 5×2 ızgarada birlikte dönsün.</pre></div>
+
+    <p class="ipucu">İpucu: Önce tek bir tarzdan tek kare iste ve sahneyi orada düzelt. Sahne iyi olmadan tarzlara geçme; kötü bir sahneyi hiçbir tarz kurtarmıyor.</p>
+  </section>
+
+  <footer>Instagram: <a href="https://www.instagram.com/gok.dev/">@gok.dev</a></footer>
+</main>
+<script>
+  document.querySelectorAll(".prompt button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var metin = b.closest(".prompt").querySelector("pre").innerText;
+      var bitti = function () { b.textContent = "Kopyalandı"; b.classList.add("tamam"); setTimeout(function () { b.textContent = "Kopyala"; b.classList.remove("tamam"); }, 1600); };
+      try {
+        navigator.clipboard.writeText(metin).then(bitti, function () { yedek(metin); bitti(); });
+      } catch (e) { yedek(metin); bitti(); }
+    });
+  });
+  function yedek(metin) {
+    var t = document.createElement("textarea"); t.value = metin; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove();
+  }
+</script>
+</body>
+</html>
